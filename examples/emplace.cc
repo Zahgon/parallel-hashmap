@@ -63,19 +63,13 @@ struct GenKey
 template <>
 struct GenKey<std::string>
 {
-    std::string operator()(std::size_t j) {
-        std::ostringstream stm;
-        stm << j;
-        return stm.str();
-    }
+    std::string operator()(std::size_t j) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <>
 struct GenKey<int>
 {
-    int operator()(std::size_t j) {
-        return (int)j;
-    }
+    int operator()(std::size_t j) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // emplace key + large struct
@@ -89,78 +83,26 @@ template <class Map, class K, class V, class T> struct _emplace
 template <class Map, class K, class V> struct _emplace<Map, K, V, void>
 {
     void operator()(Map &m, std::size_t j)
-    {
-        m.emplace(GenKey<K>()(j), V());
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // "int" template parameter -> use emplace_back for std::vector
 template <class Map, class K, class V> struct _emplace<Map, K, V, int>
 {
     void operator()(Map &m, std::size_t j)
-    {
-        m.emplace_back(GenKey<K>()(j), V());
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // The test itself
 // ---------------
 template <class Map, class K, class V, class T, template <class, class, class, class> class INSERT>
 void _test(std::size_t iterations, std::size_t container_size, const char *map_name)
-{
-    std::size_t count = 0;
-    auto t1 = std::chrono::high_resolution_clock::now();
-    INSERT<Map, K, V, T> insert;
-    for (std::size_t i=0; i<iterations; ++i)
-    {
-        Map m;
-        for (std::size_t j=0; j<container_size; ++j)
-            insert(m, j);
-        count += m.size();
-    }
-    auto t2 = std::chrono::high_resolution_clock::now();
-    auto elapsed = milliseconds<double>(t2 - t1).count();
-    if (count != iterations*container_size)
-        std::clog << "  invalid count: " << count << "\n";
-    std::clog << map_name << std::fixed << int(elapsed) << " ms\n";
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 
 template <class K, class V, template <class, class, class, class> class INSERT>
 void test(std::size_t iterations, std::size_t container_size)
-{
-    std::clog << "bench: iterations: " << iterations <<  " / container_size: "  << container_size << "\n";
-
-    _test<std::map<K, V>,               K, V, void, INSERT>(iterations, container_size, "  std::map:               ");
-    _test<std::unordered_map<K, V>,     K, V, void, INSERT>(iterations, container_size, "  std::unordered_map:     ");
-    _test<phmap::flat_hash_map<K, V>,   K, V, void, INSERT>(iterations, container_size, "  phmap::flat_hash_map:   ");
-    _test<std::vector<std::pair<K, V>>, K, V, int, INSERT> (iterations, container_size, "  std::vector<std::pair>: ");
-    std::clog << "\n";
-    
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 int main()
-{
-    std::size_t iterations = 100000;
-
-    // test with custom_type_2 (int key + 32 byte value). This is representative 
-    // of the hash table insertion speed.
-    // -------------------------------------------------------------------------
-    std::clog << "\n\n" << "testing with <int, custom_type_2>"   "\n";
-    std::clog << "---------------------------------"   "\n";
-    test<int, custom_type_2, _emplace>(iterations,10);
-    test<int, custom_type_2, _emplace>(iterations,100);
-    test<int, custom_type_2, _emplace>(iterations,500);
-
-    // test with custom_type, which contains two std::string values, and use 
-    // a generated string key. This is not very indicative of the speed of the 
-    // hash itself, as a good chunk of the time is spent creating the keys and 
-    // values (as shown by the long times even for std::vector).
-    // -----------------------------------------------------------------------
-    std::clog << "\n" << "testing with <string, custom_type>"   "\n";
-    std::clog << "---------------------------------"   "\n";
-    test<std::string, custom_type, _emplace>(iterations,1);
-    test<std::string, custom_type, _emplace>(iterations,10);
-    test<std::string, custom_type, _emplace>(iterations,50);
-
-}
+{ __builtin_trap() /* STUB: not implemented */; }

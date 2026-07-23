@@ -88,12 +88,7 @@ struct show_time {
    using time_point            = std::chrono::high_resolution_clock::time_point;
    using milliseconds          = std::chrono::milliseconds;
 
-   show_time(std::string_view message, F&& f) {
-      auto start = high_resolution_clock::now();
-      std::forward<F>(f)();
-      auto elasped = double(std::chrono::duration_cast<milliseconds>(high_resolution_clock::now() - start).count()) / 1000;
-      std::cerr << message << std::setw(8) << elasped << " secs\n";
-   }
+   show_time(std::string_view message, F&& f) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 
@@ -105,9 +100,9 @@ struct stats_t {
    using milliseconds          = std::chrono::milliseconds;
 
    struct time_pairs {
-      double elasped() const { return double(std::chrono::duration_cast<milliseconds>(_stop - _start).count()) / 1000; }
-      void start()           { _start = high_resolution_clock::now(); }
-      void stop()            { _stop  = high_resolution_clock::now(); }
+      double elasped() const { __builtin_trap() /* STUB: not implemented */; }
+      void start()           { __builtin_trap() /* STUB: not implemented */; }
+      void stop()            { __builtin_trap() /* STUB: not implemented */; }
       //template <class F>
       //void show_time(std::string_view message, F&& f) {}
 
@@ -143,87 +138,40 @@ struct string_cnt_t {
    char     extra[extra_sz];
    uint_t   cnt;
 
-   string_cnt_t() : str{nullptr}, extra{0}, cnt{0} {}
+   string_cnt_t() : str{nullptr}, extra{0}, cnt{0} { __builtin_trap() /* STUB: not implemented */; }
 
-   string_cnt_t(std::string_view s, uint_t c = 0) : str(nullptr), cnt(c) { set(s); }
+   string_cnt_t(std::string_view s, uint_t c = 0) : str(nullptr), cnt(c) { __builtin_trap() /* STUB: not implemented */; }
 
-   ~string_cnt_t() { free(); }
+   ~string_cnt_t() { __builtin_trap() /* STUB: not implemented */; }
 
-   string_cnt_t(const string_cnt_t& o) {
-      set(o.get());
-   }
+   string_cnt_t(const string_cnt_t& o) { __builtin_trap() /* STUB: not implemented */; }
 
-   string_cnt_t(string_cnt_t&& o) noexcept {
-      if (o.extra[mark_idx]) {
-         str = o.str;
-         o.str = nullptr;
-         extra[mark_idx] = 1;
-      } else {
-         std::strcpy((char *)(&str), o.get());
-         extra[mark_idx] = 0;
-      }
-      cnt = o.cnt;
-   }
+   string_cnt_t(string_cnt_t&& o) noexcept { __builtin_trap() /* STUB: not implemented */; }
 
-   string_cnt_t& operator=(const string_cnt_t& o) {
-      free();
-      set(o.get());
-      cnt = o.cnt;
-      return *this;
-   }
+   string_cnt_t& operator=(const string_cnt_t& o) { __builtin_trap() /* STUB: not implemented */; }
 
-   string_cnt_t& operator=(string_cnt_t&& o) noexcept {
-      free();
-      new (this) string_cnt_t(std::move(o));
-      return *this;
-   }
+   string_cnt_t& operator=(string_cnt_t&& o) noexcept { __builtin_trap() /* STUB: not implemented */; }
 
-   std::strong_ordering operator<=>(const string_cnt_t& o) const { return std::strcmp(get(), o.get()) <=> 0; }
-   bool operator==(const string_cnt_t& o) const { return std::strcmp(get(), o.get()) == 0; }
+   std::strong_ordering operator<=>(const string_cnt_t& o) const { __builtin_trap() /* STUB: not implemented */; }
+   bool operator==(const string_cnt_t& o) const { __builtin_trap() /* STUB: not implemented */; }
 
-   std::size_t hash() const {
-      auto s = get();
-      std::string_view sv {s};
-      return std::hash<std::string_view>()(sv);
-   }
+   std::size_t hash() const { __builtin_trap() /* STUB: not implemented */; }
 
-   const char *get() const { return extra[mark_idx] ? str : (const char *)(&str); }
+   const char *get() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
-   void free() { if (extra[mark_idx]) { delete [] str; str = nullptr; } }
+   void free() { __builtin_trap() /* STUB: not implemented */; }
 
-   void set(std::string_view s) {
-      static_assert(offsetof(string_cnt_t, cnt) == (intptr_t)buffsz);
-      static_assert(sizeof(string_cnt_t) == N + sizeof(cnt));
+   void set(std::string_view s) { __builtin_trap() /* STUB: not implemented */; }
 
-      assert(!extra[mark_idx] || !str);
-      if (s.empty())
-         std::memset(&str, 0, buffsz);
-      else {
-         auto len = s.size();
-         if (len >= buffsz) {
-            str = new char[len+1];
-            std::memcpy(str, s.data(), len);
-            str[len] = 0;
-            extra[mark_idx] = 1;
-         } else {
-            std::memcpy((char *)(&str), s.data(), len);
-            ((char *)&str)[len] = 0;
-            extra[mark_idx] = 0;
-         }
-      }
-   }
-
-   void set(const char *s) {
-      set(std::string_view{s});
-   }
+   void set(const char *s) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 using string_cnt = string_cnt_t<12>;
 
 namespace std {
    template<> struct hash<string_cnt> {
-      std::size_t operator()(const string_cnt& v) const noexcept { return v.hash(); };
+      std::size_t operator()(const string_cnt& v) const noexcept { __builtin_trap() /* STUB: not implemented */; };
    };
 }
 
@@ -278,7 +226,7 @@ public:
    using string_cnt_vector_t2 = std::array<string_cnt, 2>;
 
    struct consumer {
-      consumer() : queue(10000) {}
+      consumer() : queue(10000) { __builtin_trap() /* STUB: not implemented */; }
 
       lf::queue<string_cnt_vector_t*> queue;
       std::thread                     thread;
@@ -290,166 +238,27 @@ public:
    size_t                              num_unique;
    std::array<consumer, num_consumers> consumers;
 
-   ~llil_t() {
-      show_stats();
-   }
+   ~llil_t() { __builtin_trap() /* STUB: not implemented */; }
 
-   void get_properties(const char* fname) {
-      auto mapping = bip::file_mapping(fname, bip::read_only);
-      auto rgn = bip::mapped_region(mapping, bip::read_only);
-      char* first = (char *)rgn.get_address();
-      char* last = first + rgn.get_size();
-
-      size_t _num_lines = 0;
-
-      std::array<string_cnt_vector_t, num_consumers> vecs;
-      constexpr size_t batch_size = 2048;
-      for (auto& v : vecs)
-         v.reserve(batch_size);
-
-      while (first < last) {
-         char* beg_ptr{first};
-         char* end_ptr{find_char(first, last, '\n')};
-         char *found = find_char(beg_ptr, end_ptr, '\t');
-         if (found == end_ptr)
-            continue;
-
-         assert(*found == '\t');
-         std::string_view word{beg_ptr, static_cast<size_t>(found - beg_ptr)};
-         uint_t count = fast_atoui(found + 1, end_ptr);
-
-         size_t hashval = std::hash<std::string_view>()(word);
-         auto subidx = set.subidx(hashval);
-         auto& v = vecs[subidx];
-         v.emplace_back(word, count);
-
-         if (v.size() == batch_size) {
-            // enqueue vector to consumer thread
-            enqueue_vec(std::move(v), subidx);
-            v.clear();
-            v.reserve(batch_size);
-         }
-
-         first = end_ptr + 1;
-         ++_num_lines;
-      }
-
-      for (size_t i=0; i<vecs.size(); ++i)
-         if (!vecs[i].empty())
-            enqueue_vec(std::move(vecs[i]), i);
-
-      num_lines += _num_lines;
-   }
+   void get_properties(const char* fname) { __builtin_trap() /* STUB: not implemented */; }
 
    template <size_t num_producers>
-   void get_properties(char** fname, int nfiles) {
-      std::vector<std::thread> producers;                 // produce blocks of word/count to add
-      lf::queue<const char*>   file_queue(4096);          // queue of files to process
-      std::atomic<bool>        done_adding_files {false}; // true when all files to process are enqueued
+   void get_properties(char** fname, int nfiles) { __builtin_trap() /* STUB: not implemented */; }
 
-      producers.reserve(num_producers);
-
-      for (size_t i=0; i<num_producers; ++i) {
-         producers.emplace_back([&]() {
-            const char* value;
-            while (!done_adding_files) {
-               while (file_queue.pop(value))
-                  get_properties(value);
-            }
-            while (file_queue.pop(value))
-               get_properties(value);
-         });
-      }
-
-      for (int i = 0; i < nfiles; ++i) {
-         while (!file_queue.push(fname[i]))
-            ;
-      }
-      done_adding_files = true;
-
-      // producers are now enqueueing blocks to process on the consumer queues
-      // start the consumers
-      for (size_t i=0; i<num_consumers; ++i) {
-         consumer& c = consumers[i];
-
-         c.thread = std::thread([&, i=i]() {
-            string_cnt_vector_t* v;
-            while (!c.done) {
-               while (c.queue.pop(v))
-                  process_vec(i, v);
-            }
-            while (c.queue.pop(v))
-               process_vec(i, v);
-         });
-      }
-
-      for (size_t i=0; i<num_producers; ++i)
-         producers[i].join();
-
-      for (auto& c : consumers)
-         c.done = true;
-
-      for (auto& c : consumers)
-         c.thread.join();
-
-      num_unique = set.size();
-   }
-
-   void show_stats() {
-      std::cerr << "\n\n";
-      std::cerr << "    count lines     " << num_lines << "\n";
-      std::cerr << "    num uniques     " << num_unique << "\n";
-   }
+   void show_stats() { __builtin_trap() /* STUB: not implemented */; }
 
 private:
-   void enqueue_vec(string_cnt_vector_t&& v, size_t subidx) {
-      auto v_ptr = new string_cnt_vector_t(std::move(v));
-      while (!consumers[subidx].queue.push(v_ptr))
-         ;
-   }
+   void enqueue_vec(string_cnt_vector_t&& v, size_t subidx) { __builtin_trap() /* STUB: not implemented */; }
 
-   void process_vec(size_t subidx, string_cnt_vector_t* v) {
-#if 1
-      set.with_submap_m(subidx, [&](auto& s) {
-         for (auto& sc : *v) {
-            auto it = s.find(sc);
-            if (it == s.end())
-               s.insert(std::move(sc));
-            else
-               const_cast<string_cnt&>(*it).cnt +=  sc.cnt;
-         }
-      });
-#endif
-      delete v;
-   }
+   void process_vec(size_t subidx, string_cnt_vector_t* v) { __builtin_trap() /* STUB: not implemented */; }
 
-   uint_t fast_atoui(const char* first, char* last) {
-      uint_t val  = 0;
-      uint8_t digit;
-      while (first < last && (digit = uint8_t(*first++ - '0')) <= 9)
-         val = val * 10 + digit;
-      return val;
-   }
+   uint_t fast_atoui(const char* first, char* last) { __builtin_trap() /* STUB: not implemented */; }
 
-   char* find_char(char* first, char* last, char c) {
-      while (first != last) {
-         if (*first == c) break;
-         ++first;
-      }
-      return first;
-   }
+   char* find_char(char* first, char* last, char c) { __builtin_trap() /* STUB: not implemented */; }
 
 };
 
 
 
 int main(int argc, char* argv[])
-{
-   if (argc < 2) { std::cerr << "usage: llil4map file1 file2 ... >out.txt\n";  return 1; }
-
-   llil_t<32> llil;
-
-   show_time("get properties      ", [&]() { llil.get_properties<6>(&argv[1], argc - 1); });
-
-   return 0;
-}
+{ __builtin_trap() /* STUB: not implemented */; }

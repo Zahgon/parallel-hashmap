@@ -8,18 +8,4 @@
 using phmap::flat_hash_map;
  
 int main()
-{
-    // Create an unordered_map of three strings (that map to strings)
-    using Map = flat_hash_map<std::string, std::string>;
-    Map email = 
-    {
-        { "tom",  "tom@gmail.com"},
-        { "jeff", "jk@gmail.com"},
-        { "jim",  "jimg@microsoft.com"}
-    };
- 
-    extern void f2(Map&);
-    f2(email);
- 
-    return 0;
-}
+{ __builtin_trap() /* STUB: not implemented */; }

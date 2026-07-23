@@ -21,28 +21,13 @@ namespace std
     {
 #if PHMAP_HAVE_STD_STRING_VIEW
         std::size_t operator()(groupid_t const &g) const
-        {
-            const std::string_view bv{reinterpret_cast<const char*>(g.data()), sizeof(g)};
-            return std::hash<std::string_view>()(bv);
-        }
+        { __builtin_trap() /* STUB: not implemented */; }
 #else
         std::size_t operator()(groupid_t const &g) const
-        {
-            return phmap::Hash<decltype(std::tuple_cat(g))>()(std::tuple_cat(g));
-        }
+        { __builtin_trap() /* STUB: not implemented */; }
 #endif
     };
 }
 
 int main()
-{
-    std::vector<groupid_t> groups = {
-        {17, 75, 82, 66},
-        {22, 88, 54, 42},
-        {11, 55, 77, 99} };
-
-    for (const auto &g : groups)
-        std::cout << std::hash<groupid_t>()(g) << '\n';
-    
-    return 0;
-}
+{ __builtin_trap() /* STUB: not implemented */; }

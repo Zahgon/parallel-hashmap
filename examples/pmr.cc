@@ -22,12 +22,10 @@ struct MyStruct
 
     // No compile errors
     MyStruct() 
-    {
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // Compile errors
     MyStruct(std::pmr::memory_resource* memoryResource = std::pmr::get_default_resource()) 
         : hashMap(memoryResource)
-    {
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 };
